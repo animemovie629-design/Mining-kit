@@ -1,1 +1,50 @@
+name: Mine Shahnameh corpus (entities)
 
+# اجرای دستی: داده را از گنجور می‌گیرد، نامزدها را می‌سنجد، نام‌های ناشناخته را می‌یابد
+# و بسته‌های بازبینی را به‌صورت artifact می‌دهد.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Unit tests of the miner (synthetic corpus)
+        run: python -m unittest discover -s tools -p "test_mine_corpus.py" -v
+
+      - name: Fetch corpus from Ganjoor (49,610 couplets)
+        run: python fetch_shahnameh.py
+
+      - name: Verify knowledge-based candidates against the real text
+        run: |
+          python tools/mine_corpus.py verify \
+            --candidates tools/candidates_v3.json \
+            --data shahnameh_app_data_v2 --out mining_out_verify.json
+
+      - name: Recompute mentions for existing zero-mention entities
+        run: |
+          python tools/mine_corpus.py recompute \
+            --data shahnameh_app_data_v2 --out mining_out_recompute.json
+
+      - name: Discover unknown names (review packets)
+        run: |
+          python tools/mine_corpus.py discover \
+            --candidates tools/candidates_v3.json \
+            --data shahnameh_app_data_v2 --outdir mining_out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shahnameh-mining
+          path: |
+            mining_out/
+            mining_out_verify.json
+            mining_out_recompute.json
