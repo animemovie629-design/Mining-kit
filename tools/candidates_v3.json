@@ -1,1 +1,288 @@
-
+{
+ "meta": {
+  "note": "نامزدهای دانشی؛ وضعیت unverified تا زمانی که verify روی پیکرهٔ واقعی ذکر یافت. هویت/نقش فقط پس از دیدن بیت شاهد نهایی می‌شود.",
+  "count": 21
+ },
+ "candidates": [
+  {
+   "id": "armayil",
+   "kind": "character",
+   "name": "ارمایل",
+   "surfaces": [
+    "ارمایل"
+   ],
+   "category": "heroes_and_kings",
+   "role": "آشپز ضحاک",
+   "era": "پیشدادیان",
+   "confidence": "high",
+   "status": "unverified"
+  },
+  {
+   "id": "garmayil",
+   "kind": "character",
+   "name": "گرمایل",
+   "surfaces": [
+    "گرمایل"
+   ],
+   "category": "heroes_and_kings",
+   "role": "آشپز ضحاک",
+   "era": "پیشدادیان",
+   "confidence": "high",
+   "status": "unverified"
+  },
+  {
+   "id": "kay_manush",
+   "kind": "character",
+   "name": "کی‌منش",
+   "surfaces": [
+    "کی منش",
+    "کیمنش"
+   ],
+   "category": "heroes_and_kings",
+   "role": "از خاندان کیانی (پیوند در شجرهٔ کاربر)",
+   "era": "کیانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "kay_arash",
+   "kind": "character",
+   "name": "کی‌ارش",
+   "surfaces": [
+    "کی ارش",
+    "کیارش"
+   ],
+   "category": "heroes_and_kings",
+   "role": "از خاندان کیانی (پیوند در شجرهٔ کاربر)",
+   "era": "کیانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "kay_armin",
+   "kind": "character",
+   "name": "کی‌ارمین",
+   "surfaces": [
+    "کی ارمین",
+    "کیارمین"
+   ],
+   "category": "heroes_and_kings",
+   "role": "از خاندان کیانی (پیوند در شجرهٔ کاربر)",
+   "era": "کیانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "garui_zereh",
+   "kind": "character",
+   "name": "گروی زره",
+   "surfaces": [
+    "گروی زره",
+    "گروی"
+   ],
+   "category": "turan_and_enemies",
+   "role": "پهلوان تورانی",
+   "era": "کیانیان",
+   "confidence": "high",
+   "status": "unverified"
+  },
+  {
+   "id": "nastihan",
+   "kind": "character",
+   "name": "نستیهن",
+   "surfaces": [
+    "نستیهن"
+   ],
+   "category": "turan_and_enemies",
+   "role": "پهلوان تورانی",
+   "era": "کیانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "golbad",
+   "kind": "character",
+   "name": "گلباد",
+   "surfaces": [
+    "گلباد"
+   ],
+   "category": "turan_and_enemies",
+   "role": "پهلوان تورانی",
+   "era": "کیانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "andariman",
+   "kind": "character",
+   "name": "اندریمان",
+   "surfaces": [
+    "اندریمان"
+   ],
+   "category": "turan_and_enemies",
+   "role": "از سران تورانی در نبرد اسفندیار",
+   "era": "کیانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "shamiyas",
+   "kind": "character",
+   "name": "شمیاس",
+   "surfaces": [
+    "شمیاس"
+   ],
+   "category": "turan_and_enemies",
+   "role": "پهلوان تورانی",
+   "era": "پیشدادیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "rivniz",
+   "kind": "character",
+   "name": "ریونیز",
+   "surfaces": [
+    "ریونیز"
+   ],
+   "category": "heroes_and_kings",
+   "role": "پهلوان ایرانی",
+   "era": "کیانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "bistam",
+   "kind": "character",
+   "name": "بسطام",
+   "surfaces": [
+    "بسطام"
+   ],
+   "category": "heroes_and_kings",
+   "role": "دایی خسرو پرویز",
+   "era": "ساسانیان",
+   "confidence": "high",
+   "status": "unverified"
+  },
+  {
+   "id": "gordui",
+   "kind": "character",
+   "name": "گردوی",
+   "surfaces": [
+    "گردوی",
+    "گردویه"
+   ],
+   "category": "heroes_and_kings",
+   "role": "برادر بهرام چوبین",
+   "era": "ساسانیان",
+   "confidence": "high",
+   "status": "unverified"
+  },
+  {
+   "id": "filqus",
+   "kind": "character",
+   "name": "فیلقوس",
+   "surfaces": [
+    "فیلقوس"
+   ],
+   "category": "heroes_and_kings",
+   "role": "پادشاه روم، پدر ناهید و مادر/پدربزرگ اسکندر در روایت شاهنامه",
+   "era": "اشکانیان",
+   "confidence": "high",
+   "status": "unverified"
+  },
+  {
+   "id": "nahid_filqus",
+   "kind": "character",
+   "name": "ناهید (دختر فیلقوس)",
+   "surfaces": [
+    "ناهید"
+   ],
+   "category": "women",
+   "role": "دختر فیلقوس",
+   "era": "اشکانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "zarmihr",
+   "kind": "character",
+   "name": "زرمهر",
+   "surfaces": [
+    "زرمهر"
+   ],
+   "category": "wise_and_priests",
+   "role": "پسر سوخرا",
+   "era": "ساسانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "jalinus",
+   "kind": "character",
+   "name": "جالینوس",
+   "surfaces": [
+    "جالینوس"
+   ],
+   "category": "wise_and_priests",
+   "role": "پزشک و حکیم",
+   "era": "ساسانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "hormozan",
+   "kind": "character",
+   "name": "هرمزان",
+   "surfaces": [
+    "هرمزان"
+   ],
+   "category": "turan_and_enemies",
+   "role": "سردار",
+   "era": "ساسانیان",
+   "confidence": "low",
+   "status": "unverified"
+  },
+  {
+   "id": "sad_vaqqas",
+   "kind": "character",
+   "name": "سعد وقاص",
+   "surfaces": [
+    "سعد وقاص",
+    "سعد"
+   ],
+   "category": "turan_and_enemies",
+   "role": "سردار تازیان در قادسیه",
+   "era": "ساسانیان",
+   "confidence": "medium",
+   "status": "unverified"
+  },
+  {
+   "id": "mauris",
+   "kind": "character",
+   "name": "موریس (قیصر)",
+   "surfaces": [
+    "موریس",
+    "موریق"
+   ],
+   "category": "heroes_and_kings",
+   "role": "قیصر روم",
+   "era": "ساسانیان",
+   "confidence": "low",
+   "status": "unverified"
+  },
+  {
+   "id": "faghfur",
+   "kind": "character",
+   "name": "فغفور",
+   "surfaces": [
+    "فغفور"
+   ],
+   "category": "turan_and_enemies",
+   "role": "لقب شاه چین",
+   "era": "همه",
+   "confidence": "medium",
+   "status": "unverified"
+  }
+ ]
+}
