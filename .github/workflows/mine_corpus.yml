@@ -1,6 +1,6 @@
 name: Mine Shahnameh corpus (entities)
 
-# اجرای دستی: داده را از گنجور می‌گیرد، نامزدها را می‌سنجد، نام‌های ناشناخته را می‌یابد
+# اجرای دستی: متن شاهنامه را از گنجور می‌گیرد، نامزدها را می‌سنجد، نام‌های ناشناخته را می‌یابد
 # و بسته‌های بازبینی را به‌صورت artifact می‌دهد.
 on:
   workflow_dispatch:
@@ -11,6 +11,7 @@ permissions:
 jobs:
   mine:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -18,11 +19,31 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Preflight (files must exist in repo root)
+        run: |
+          missing=0
+          for f in fetch_shahnameh.py tools/mine_corpus.py tools/candidates_v3.json \
+                   shahnameh_app_data_v2/characters.json shahnameh_app_data_v2/locations.json \
+                   shahnameh_app_data_v2/genealogy.json shahnameh_app_data_v2/mentions_by_poem.json; do
+            if [ ! -f "$f" ]; then echo "::error::فایل لازم در ریپو نیست: $f"; missing=1; fi
+          done
+          exit $missing
+
       - name: Unit tests of the miner (synthetic corpus)
         run: python -m unittest discover -s tools -p "test_mine_corpus.py" -v
 
-      - name: Fetch corpus from Ganjoor (49,610 couplets)
-        run: python fetch_shahnameh.py
+      - name: Fetch corpus from Ganjoor (about 49,610 couplets)
+        run: python fetch_shahnameh.py --skip-dict
+
+      - name: Corpus sanity check
+        run: |
+          python - <<'PY'
+          import json
+          d = json.load(open("assets/shahnameh.json", encoding="utf-8"))
+          n = sum(len(e["verses"]) for s in d for e in s["episodes"])
+          print("stories:", len(d), "couplets:", n)
+          assert n > 45000, "پیکره ناقص است"
+          PY
 
       - name: Verify knowledge-based candidates against the real text
         run: |
@@ -30,7 +51,7 @@ jobs:
             --candidates tools/candidates_v3.json \
             --data shahnameh_app_data_v2 --out mining_out_verify.json
 
-      - name: Recompute mentions for existing zero-mention entities
+      - name: Recompute mentions for zero-mention entities
         run: |
           python tools/mine_corpus.py recompute \
             --data shahnameh_app_data_v2 --out mining_out_recompute.json
